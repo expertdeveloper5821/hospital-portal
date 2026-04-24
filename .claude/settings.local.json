@@ -1,0 +1,8 @@
+{
+  "permissions": {
+    "allow": [
+      "Read(//c/Users/Hp/Documents/**)",
+      "Bash(npx create-next-app@latest hospital-portal --typescript --tailwind --app --no-git --no-eslint --src-dir=false --import-alias=\"@/*\")"
+    ]
+  }
+}
