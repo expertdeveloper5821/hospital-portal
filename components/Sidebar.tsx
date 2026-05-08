@@ -32,55 +32,51 @@ interface NavItem {
 
 const NAV_MAP: Record<UserRoleType, NavItem[]> = {
   SUPER_ADMIN: [
-    { href: "/admin",              label: "Overview",       icon: LayoutDashboard },
-    { href: "/admin/doctors",      label: "Doctors",        icon: Stethoscope },
-    { href: "/admin/patients",     label: "Patients",       icon: Users },
-    { href: "/admin/departments",  label: "Departments",    icon: Building2 },
-    { href: "/admin/appointments", label: "Appointments",   icon: CalendarDays },
-    { href: "/admin/lab",          label: "Lab Tests",      icon: FlaskConical },
-    { href: "/admin/pharmacy",     label: "Pharmacy",       icon: Pill },
-    { href: "/admin/beds",         label: "Bed Management", icon: BedDouble },
-    { href: "/admin/bills",        label: "Billing",        icon: Receipt },
-    { href: "/admin/users",        label: "Users",          icon: UserCog },
-    { href: "/admin/audit-log",    label: "Audit Log",      icon: ScrollText },
-    { href: "/admin/settings",     label: "Settings",       icon: Settings },
+    { href: "/admin",             label: "Overview",       icon: LayoutDashboard },
+    { href: "/admin/staff",       label: "Staff",          icon: UserCog },
+    { href: "/admin/departments", label: "Departments",    icon: Building2 },
+    { href: "/admin/beds",        label: "Bed Management", icon: BedDouble },
+    { href: "/admin/reports",     label: "Reports",        icon: Activity },
+    { href: "/admin/audit-log",   label: "Audit Log",      icon: ScrollText },
+    { href: "/admin/settings",    label: "Settings",       icon: Settings },
   ],
   DOCTOR: [
-    { href: "/doctor",               label: "Dashboard",      icon: LayoutDashboard },
-    { href: "/doctor/appointments",  label: "Appointments",   icon: CalendarDays },
-    { href: "/doctor/patients",      label: "My Patients",    icon: Users },
-    { href: "/doctor/prescriptions", label: "Prescriptions",  icon: FileText },
-    { href: "/doctor/lab",           label: "Lab Orders",     icon: FlaskConical },
-    { href: "/doctor/records",       label: "Medical Records",icon: HeartPulse },
+    { href: "/doctor",              label: "Dashboard",    icon: LayoutDashboard },
+    { href: "/doctor/appointments", label: "Appointments", icon: CalendarDays },
+    { href: "/doctor/patients",     label: "My Patients",  icon: Users },
   ],
   RECEPTIONIST: [
-    { href: "/reception",               label: "Dashboard",    icon: LayoutDashboard },
-    { href: "/reception/patients",      label: "Patients",     icon: Users },
-    { href: "/reception/appointments",  label: "Appointments", icon: CalendarDays },
-    { href: "/reception/bills",         label: "Billing",      icon: Receipt },
-    { href: "/reception/beds",          label: "Beds",         icon: BedDouble },
+    { href: "/reception",                 label: "Dashboard",   icon: LayoutDashboard },
+    { href: "/reception/patients",        label: "Patients",    icon: Users },
+    { href: "/reception/appointments",    label: "Appointments",icon: CalendarDays },
+    { href: "/reception/billing",         label: "Billing",     icon: Receipt },
+    { href: "/reception/billing/history", label: "Bill History",icon: ScrollText },
   ],
   LAB_ASSISTANT: [
-    { href: "/lab",       label: "Dashboard",  icon: LayoutDashboard },
-    { href: "/lab/tests", label: "Lab Tests",  icon: FlaskConical },
+    { href: "/lab",         label: "Dashboard",    icon: LayoutDashboard },
+    { href: "/lab/catalog", label: "Test Catalog", icon: FlaskConical },
+    { href: "/lab/history", label: "Test History", icon: FileText },
   ],
   CHEMIST: [
-    { href: "/pharmacy",               label: "Dashboard",    icon: LayoutDashboard },
-    { href: "/pharmacy/medicines",     label: "Medicines",    icon: Pill },
-    { href: "/pharmacy/prescriptions", label: "Prescriptions",icon: FileText },
+    { href: "/pharmacy",                label: "Dashboard",    icon: LayoutDashboard },
+    { href: "/pharmacy/inventory",      label: "Inventory",    icon: Pill },
+    { href: "/pharmacy/prescriptions",  label: "Prescriptions",icon: FileText },
+    { href: "/pharmacy/reports",        label: "Reports",      icon: Activity },
   ],
   NURSE: [
-    { href: "/nurse",          label: "Dashboard", icon: LayoutDashboard },
-    { href: "/nurse/patients", label: "Patients",  icon: Users },
-    { href: "/nurse/beds",     label: "Beds",      icon: BedDouble },
-    { href: "/nurse/vitals",   label: "Vitals",    icon: HeartPulse },
+    { href: "/nurse",           label: "Dashboard", icon: LayoutDashboard },
+    { href: "/nurse/patients",  label: "Patients",  icon: Users },
+    { href: "/nurse/handover",  label: "Handover",  icon: ScrollText },
   ],
   PATIENT: [
-    { href: "/patient",               label: "My Dashboard",   icon: LayoutDashboard },
-    { href: "/patient/appointments",  label: "Appointments",   icon: CalendarDays },
-    { href: "/patient/prescriptions", label: "Prescriptions",  icon: FileText },
-    { href: "/patient/lab",           label: "Lab Results",    icon: FlaskConical },
-    { href: "/patient/bills",         label: "My Bills",       icon: Receipt },
+    { href: "/patient",               label: "My Dashboard",    icon: LayoutDashboard },
+    { href: "/patient/appointments",  label: "Appointments",    icon: CalendarDays },
+    { href: "/patient/book",          label: "Book Appointment",icon: Stethoscope },
+    { href: "/patient/prescriptions", label: "Prescriptions",   icon: FileText },
+    { href: "/patient/lab",           label: "Lab Results",     icon: FlaskConical },
+    { href: "/patient/bills",         label: "My Bills",        icon: Receipt },
+    { href: "/patient/records",       label: "Medical Records", icon: HeartPulse },
+    { href: "/patient/profile",       label: "My Profile",      icon: UserCog },
   ],
 };
 
@@ -111,7 +107,9 @@ export default function Sidebar({ role }: SidebarProps) {
       <nav className="flex-1 p-3 space-y-0.5">
         {navItems.map(({ href, label, icon: Icon }) => {
           const isActive =
-            pathname === href || (href !== "/" && pathname.startsWith(href + "/"));
+            pathname === href ||
+            (href !== "/" && pathname.startsWith(href + "/") &&
+              !navItems.some((other) => other.href !== href && pathname.startsWith(other.href + "/") && other.href.startsWith(href)));
 
           return (
             <Link
